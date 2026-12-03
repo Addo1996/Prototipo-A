@@ -19,7 +19,7 @@ import {
   LogOut,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { categories, directionsUrl, distanceKm, type Business } from "./data";
+import { categories, defaultLocation, directionsUrl, distanceKm, type Business } from "./data";
 import { useCerca } from "./store";
 export const categoryIcons = [
   Store,
@@ -168,7 +168,7 @@ export function Footer() {
           <span>© 2026 Cerca de Ti. Hecho para conectar comunidades.</span>
           <span>Prototipo · Negocios y datos ficticios</span>
           <span className="flex items-center gap-1">
-            <MapPin size={12} /> República Dominicana
+            <MapPin size={12} /> Ecuador
           </span>
         </div>
       </div>
@@ -196,7 +196,7 @@ export function CategoryGrid() {
 }
 export function BusinessCard({ business: b }: { business: Business }) {
   const { location } = useCerca();
-  const distance = distanceKm(location ?? { lat: 18.475, lng: -69.905 }, b);
+  const distance = distanceKm(location ?? defaultLocation, b);
   return (
     <article className="business-card">
       <Link to="/negocio/$id" params={{ id: b.id }} className="block">
@@ -267,19 +267,19 @@ export function DemoMap({ businesses }: { businesses: Business[] }) {
         <path className="map-road-small" d="M0 40 L820 550 M50 600 L800 50" />
         <rect className="map-block" x="270" y="220" width="100" height="100" rx="10" />
         <text className="map-label" x="280" y="270">
-          Parque Jardines
+          Parque El Ejido
         </text>
         <text className="map-label" x="440" y="60">
-          BARRIO JARDINES
+          BARRIO LA MARISCAL
         </text>
         <text className="map-label" x="490" y="390">
-          Calle Las Flores
+          Calle La Foch
         </text>
         <text className="map-label" x="75" y="170">
-          Avenida del Sol
+          Avenida Amazonas
         </text>
         <text className="map-label" x="700" y="530">
-          Santo Domingo
+          Quito
         </text>
       </svg>
       {businesses.map((b, i) => (

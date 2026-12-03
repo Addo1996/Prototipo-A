@@ -58,7 +58,7 @@ export function Home() {
             />
             <span className="hero-location">
               <MapPin size={16} className="text-primary" />
-              Santo Domingo
+              Quito, Pichincha
             </span>
             <Button type="submit" className="h-11">
               Explorar

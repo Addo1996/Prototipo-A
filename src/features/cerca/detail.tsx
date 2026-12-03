@@ -85,7 +85,7 @@ export function BusinessDetail({ id }: { id: string }) {
           </span>
           <h1 className="page-title mt-3">{b.name}</h1>
           <div className="text-xs text-primary mt-4 font-semibold">
-            Negocio independiente · Santo Domingo
+            Negocio independiente · Quito, Pichincha
           </div>
           <p className="text-muted-foreground leading-7 text-sm my-6">{b.description}</p>
           <div className="border-t border-border pt-5 space-y-5">

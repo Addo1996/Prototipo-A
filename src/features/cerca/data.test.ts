@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
+  cityLabel,
+  defaultLocation,
   demoBusinesses,
   distanceKm,
   filterBusinesses,
@@ -45,14 +47,23 @@ describe("Cerca de Ti prototype rules", () => {
     const business = demoBusinesses[0];
     if (!business) throw new Error("Missing bakery");
     expect(directionsUrl(business)).toBe(
-      "https://www.google.com/maps/dir/?api=1&destination=18.473,-69.908",
+      "https://www.google.com/maps/dir/?api=1&destination=-0.183,-78.47",
     );
   });
-  it("calculates proximity from the given visitor location", () => {
-    expect(distanceKm({ lat: 18.475, lng: -69.905 }, { lat: 18.475, lng: -69.905 })).toBe(0);
-    expect(distanceKm({ lat: 18.475, lng: -69.905 }, { lat: 18.575, lng: -69.905 })).toBeCloseTo(
-      11.119,
-      2,
+  it("starts the reference location in Quito, Pichincha", () => {
+    expect(cityLabel).toBe("Quito, Pichincha");
+    expect(defaultLocation).toEqual({ lat: -0.1807, lng: -78.4678 });
+    expect(demoBusinesses.every((b) => b.lat < 0 && b.lat > -0.35 && b.lng < -78.3 && b.lng > -78.7)).toBe(
+      true,
     );
+    expect(demoBusinesses[0]?.address.endsWith("Quito")).toBe(true);
+  });
+  it("calculates proximity from the given visitor location", () => {
+    expect(
+      distanceKm({ lat: -0.1807, lng: -78.4678 }, { lat: -0.1807, lng: -78.4678 }),
+    ).toBe(0);
+    expect(
+      distanceKm({ lat: -0.1807, lng: -78.4678 }, { lat: -0.0807, lng: -78.4678 }),
+    ).toBeCloseTo(11.119, 2);
   });
 });

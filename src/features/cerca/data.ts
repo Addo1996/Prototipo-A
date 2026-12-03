@@ -15,6 +15,8 @@ export const categories = [
   "Otros",
 ] as const;
 export type Category = (typeof categories)[number];
+export const cityLabel = "Quito, Pichincha";
+export const defaultLocation = { lat: -0.1807, lng: -78.4678 };
 export interface Business {
   id: string;
   name: string;
@@ -39,6 +41,8 @@ const names: [string, Category, string][] = [
   ["Panadería La Espiga", "Panaderías", bakery.url],
   ["Ferretería El Constructor", "Ferreterías", hardware.url],
 ];
+const streets = ["La Foch", "José de Antepara", "Reinhard", "Nueva York"];
+const barrios = ["La Mariscal", "Bellavista", "La Floresta", "Itchimía"];
 export const demoBusinesses: Business[] = names.map(([name, category, photo], i) => ({
   id: `local-${i + 1}`,
   name,
@@ -51,11 +55,11 @@ export const demoBusinesses: Business[] = names.map(([name, category, photo], i)
         : category === "Restaurantes"
           ? "El sabor de la cocina casera en un ambiente acogedor. Disfruta recetas tradicionales preparadas con ingredientes frescos y mucho cariño."
           : "Herramientas, materiales y consejos para tus proyectos. Atención personalizada para encontrar justo lo que necesitas.",
-  address: `Calle ${["Las Flores", "Los Almendros", "La Primavera", "El Sol"][i % 4] ?? "El Sol"} #${12 + i * 3}, Barrio Jardines, Santo Domingo`,
-  phone: `+1 (809) 555-${String(100 + i).padStart(4, "0")}`,
+  address: `Calle ${streets[i % 4] ?? "La Foch"} #${12 + i * 3}, ${barrios[i % 4] ?? "La Mariscal"}, Quito`,
+  phone: `+593 2 255 ${String(1000 + i)}`,
   photos: [photo],
-  lat: 18.473 + (i % 4) * 0.004,
-  lng: -69.908 + Math.floor(i / 4) * 0.005,
+  lat: -0.183 + (i % 4) * 0.004,
+  lng: -78.47 + Math.floor(i / 4) * 0.005,
 }));
 export function filterBusinesses(businesses: Business[], query: string, category: string) {
   const normalized = query

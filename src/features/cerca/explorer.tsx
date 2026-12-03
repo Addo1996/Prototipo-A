@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Search, LayoutGrid, Map, SlidersHorizontal, Store } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { categories, distanceKm, filterBusinesses } from "./data";
+import { categories, cityLabel, defaultLocation, distanceKm, filterBusinesses } from "./data";
 import { BusinessCard, DemoMap, LocationControl } from "./components";
 import { useCerca } from "./store";
 export function Explorer({
@@ -24,8 +24,7 @@ export function Explorer({
   results = [...results].sort((a, b) =>
     sort === "name"
       ? a.name.localeCompare(b.name)
-      : distanceKm(location ?? { lat: 18.475, lng: -69.905 }, a) -
-        distanceKm(location ?? { lat: 18.475, lng: -69.905 }, b),
+      : distanceKm(location ?? defaultLocation, a) - distanceKm(location ?? defaultLocation, b),
   );
   return (
     <main className="container-wide py-10 min-h-[650px]">
@@ -38,7 +37,7 @@ export function Explorer({
             {map ? "Tu barrio en el mapa" : "Encuentra tu próximo lugar favorito"}
           </h1>
           <p className="text-sm text-muted-foreground mt-3">
-            Negocios independientes en Santo Domingo · Datos de demostración
+            Negocios independientes en {cityLabel} · Datos de demostración
           </p>
         </div>
         <LocationControl />
@@ -106,7 +105,7 @@ export function Explorer({
       </div>
       {nearby && location && (
         <p className="demo-note mb-5">
-          Los establecimientos son ficticios y están ubicados en Santo Domingo. Puede que no haya
+          Los establecimientos son ficticios y están ubicados en Quito. Puede que no haya
           negocios de demostración cerca de tu ubicación.
         </p>
       )}

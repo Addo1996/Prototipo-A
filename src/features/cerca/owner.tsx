@@ -14,7 +14,14 @@ import {
   LocateFixed,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { categories, MAX_PHOTOS, photoLimitError, type Business, type Category } from "./data";
+import {
+  categories,
+  defaultLocation,
+  MAX_PHOTOS,
+  photoLimitError,
+  type Business,
+  type Category,
+} from "./data";
 import { useCerca } from "./store";
 function OwnerGate() {
   return (
@@ -337,7 +344,7 @@ export function BusinessForm({ editId }: { editId?: string }) {
                   type="tel"
                   defaultValue={existing?.phone}
                   required
-                  placeholder="809 555 0100"
+                  placeholder="0987 654 321"
                 />
               </label>
             </div>
@@ -424,7 +431,7 @@ export function BusinessForm({ editId }: { editId?: string }) {
                   min="-90"
                   max="90"
                   required
-                  defaultValue={existing?.lat ?? 18.475}
+                  defaultValue={existing?.lat ?? defaultLocation.lat}
                 />
               </label>
               <label className="field">
@@ -437,12 +444,12 @@ export function BusinessForm({ editId }: { editId?: string }) {
                   min="-180"
                   max="180"
                   required
-                  defaultValue={existing?.lng ?? -69.905}
+                  defaultValue={existing?.lng ?? defaultLocation.lng}
                 />
               </label>
             </div>
             <p className="text-xs text-muted-foreground mt-3">
-              Coordenadas iniciales de demostración en Santo Domingo.
+              Coordenadas iniciales de demostración en Quito, Pichincha.
             </p>
           </section>
           <p className="demo-note">

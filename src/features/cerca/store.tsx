@@ -96,7 +96,7 @@ export function CercaProvider({ children }: { children: ReactNode }) {
       },
       () =>
         setLocationStatus(
-          "No pudimos acceder a tu ubicación. Puedes continuar con Santo Domingo como referencia.",
+          "No pudimos acceder a tu ubicación. Puedes continuar con Quito como referencia.",
         ),
       { timeout: 10000 },
     );

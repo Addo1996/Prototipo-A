@@ -97,7 +97,7 @@ export function DemoAccess({
         {signup && owner && (
           <label className="field">
             Número de teléfono
-            <input type="tel" name="phone" required placeholder="809 555 0100" />
+            <input type="tel" name="phone" required placeholder="0987 654 321" />
           </label>
         )}
         <label className="field">
