@@ -10,33 +10,154 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ExplorarRouteImport } from './routes/explorar'
+import { Route as IniciarSesionRouteImport } from './routes/iniciar-sesion'
+import { Route as MapaRouteImport } from './routes/mapa'
+import { Route as PanelRouteImport } from './routes/panel'
+import { Route as RegistrarNegocioRouteImport } from './routes/registrar-negocio'
+import { Route as RegistroPropietarioRouteImport } from './routes/registro-propietario'
+import { Route as RegistroUsuarioRouteImport } from './routes/registro-usuario'
+import { Route as EditarNegocioIdRouteImport } from './routes/editar-negocio.$id'
+import { Route as NegocioIdRouteImport } from './routes/negocio.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ExplorarRoute = ExplorarRouteImport.update({
+  id: '/explorar',
+  path: '/explorar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IniciarSesionRoute = IniciarSesionRouteImport.update({
+  id: '/iniciar-sesion',
+  path: '/iniciar-sesion',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MapaRoute = MapaRouteImport.update({
+  id: '/mapa',
+  path: '/mapa',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PanelRoute = PanelRouteImport.update({
+  id: '/panel',
+  path: '/panel',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RegistrarNegocioRoute = RegistrarNegocioRouteImport.update({
+  id: '/registrar-negocio',
+  path: '/registrar-negocio',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RegistroPropietarioRoute = RegistroPropietarioRouteImport.update({
+  id: '/registro-propietario',
+  path: '/registro-propietario',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RegistroUsuarioRoute = RegistroUsuarioRouteImport.update({
+  id: '/registro-usuario',
+  path: '/registro-usuario',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EditarNegocioIdRoute = EditarNegocioIdRouteImport.update({
+  id: '/editar-negocio/$id',
+  path: '/editar-negocio/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NegocioIdRoute = NegocioIdRouteImport.update({
+  id: '/negocio/$id',
+  path: '/negocio/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/explorar': typeof ExplorarRoute
+  '/iniciar-sesion': typeof IniciarSesionRoute
+  '/mapa': typeof MapaRoute
+  '/panel': typeof PanelRoute
+  '/registrar-negocio': typeof RegistrarNegocioRoute
+  '/registro-propietario': typeof RegistroPropietarioRoute
+  '/registro-usuario': typeof RegistroUsuarioRoute
+  '/editar-negocio/$id': typeof EditarNegocioIdRoute
+  '/negocio/$id': typeof NegocioIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/explorar': typeof ExplorarRoute
+  '/iniciar-sesion': typeof IniciarSesionRoute
+  '/mapa': typeof MapaRoute
+  '/panel': typeof PanelRoute
+  '/registrar-negocio': typeof RegistrarNegocioRoute
+  '/registro-propietario': typeof RegistroPropietarioRoute
+  '/registro-usuario': typeof RegistroUsuarioRoute
+  '/editar-negocio/$id': typeof EditarNegocioIdRoute
+  '/negocio/$id': typeof NegocioIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/explorar': typeof ExplorarRoute
+  '/iniciar-sesion': typeof IniciarSesionRoute
+  '/mapa': typeof MapaRoute
+  '/panel': typeof PanelRoute
+  '/registrar-negocio': typeof RegistrarNegocioRoute
+  '/registro-propietario': typeof RegistroPropietarioRoute
+  '/registro-usuario': typeof RegistroUsuarioRoute
+  '/editar-negocio/$id': typeof EditarNegocioIdRoute
+  '/negocio/$id': typeof NegocioIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/explorar'
+    | '/iniciar-sesion'
+    | '/mapa'
+    | '/panel'
+    | '/registrar-negocio'
+    | '/registro-propietario'
+    | '/registro-usuario'
+    | '/editar-negocio/$id'
+    | '/negocio/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/explorar'
+    | '/iniciar-sesion'
+    | '/mapa'
+    | '/panel'
+    | '/registrar-negocio'
+    | '/registro-propietario'
+    | '/registro-usuario'
+    | '/editar-negocio/$id'
+    | '/negocio/$id'
+  id:
+    | '__root__'
+    | '/'
+    | '/explorar'
+    | '/iniciar-sesion'
+    | '/mapa'
+    | '/panel'
+    | '/registrar-negocio'
+    | '/registro-propietario'
+    | '/registro-usuario'
+    | '/editar-negocio/$id'
+    | '/negocio/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ExplorarRoute: typeof ExplorarRoute
+  IniciarSesionRoute: typeof IniciarSesionRoute
+  MapaRoute: typeof MapaRoute
+  PanelRoute: typeof PanelRoute
+  RegistrarNegocioRoute: typeof RegistrarNegocioRoute
+  RegistroPropietarioRoute: typeof RegistroPropietarioRoute
+  RegistroUsuarioRoute: typeof RegistroUsuarioRoute
+  EditarNegocioIdRoute: typeof EditarNegocioIdRoute
+  NegocioIdRoute: typeof NegocioIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +169,83 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/explorar': {
+      id: '/explorar'
+      path: '/explorar'
+      fullPath: '/explorar'
+      preLoaderRoute: typeof ExplorarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/iniciar-sesion': {
+      id: '/iniciar-sesion'
+      path: '/iniciar-sesion'
+      fullPath: '/iniciar-sesion'
+      preLoaderRoute: typeof IniciarSesionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mapa': {
+      id: '/mapa'
+      path: '/mapa'
+      fullPath: '/mapa'
+      preLoaderRoute: typeof MapaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/panel': {
+      id: '/panel'
+      path: '/panel'
+      fullPath: '/panel'
+      preLoaderRoute: typeof PanelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/registrar-negocio': {
+      id: '/registrar-negocio'
+      path: '/registrar-negocio'
+      fullPath: '/registrar-negocio'
+      preLoaderRoute: typeof RegistrarNegocioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/registro-propietario': {
+      id: '/registro-propietario'
+      path: '/registro-propietario'
+      fullPath: '/registro-propietario'
+      preLoaderRoute: typeof RegistroPropietarioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/registro-usuario': {
+      id: '/registro-usuario'
+      path: '/registro-usuario'
+      fullPath: '/registro-usuario'
+      preLoaderRoute: typeof RegistroUsuarioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/editar-negocio/$id': {
+      id: '/editar-negocio/$id'
+      path: '/editar-negocio/$id'
+      fullPath: '/editar-negocio/$id'
+      preLoaderRoute: typeof EditarNegocioIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/negocio/$id': {
+      id: '/negocio/$id'
+      path: '/negocio/$id'
+      fullPath: '/negocio/$id'
+      preLoaderRoute: typeof NegocioIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ExplorarRoute: ExplorarRoute,
+  IniciarSesionRoute: IniciarSesionRoute,
+  MapaRoute: MapaRoute,
+  PanelRoute: PanelRoute,
+  RegistrarNegocioRoute: RegistrarNegocioRoute,
+  RegistroPropietarioRoute: RegistroPropietarioRoute,
+  RegistroUsuarioRoute: RegistroUsuarioRoute,
+  EditarNegocioIdRoute: EditarNegocioIdRoute,
+  NegocioIdRoute: NegocioIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

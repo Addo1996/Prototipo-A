@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application rules
+- Keep public screens as TanStack leaf routes and share the navigation and demo provider in the root shell so every screen remains reachable.
+- Keep this prototype entirely browser-local with explicit simulated sessions; never store passwords or imply that demo sessions enforce private access.
+- Process gallery photos in the browser, resize them before local persistence, and enforce the shared five-photo limit in create and edit flows to keep storage manageable.
+- Use the browser-safe business module for demonstration data, filtering, distance, and metadata so these rules can be tested independently.
