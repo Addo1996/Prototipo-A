@@ -1,7 +1,3 @@
-import bakery from "@/assets/bakery.jpg.asset.json";
-import restaurant from "@/assets/restaurant.jpg.asset.json";
-import grocery from "@/assets/grocery.jpg.asset.json";
-import hardware from "@/assets/hardware.jpg.asset.json";
 
 export const MAX_PHOTOS = 5;
 export const categories = [
@@ -29,18 +25,20 @@ export interface Business {
   lng: number;
   owner?: boolean;
 }
+
 const names: [string, Category, string][] = [
-  ["Panadería El Buen Pan", "Panaderías", bakery.url],
-  ["Colmado Don Pepe", "Tiendas de barrio", grocery.url],
-  ["Comedor Doña Rosa", "Restaurantes", restaurant.url],
-  ["Ferretería La Esquina", "Ferreterías", hardware.url],
-  ["Colmado La Esperanza", "Tiendas de barrio", grocery.url],
-  ["Tienda Los Vecinos", "Tiendas de barrio", grocery.url],
-  ["Restaurante El Patio", "Restaurantes", restaurant.url],
-  ["Comedor Sabor de Casa", "Restaurantes", restaurant.url],
-  ["Panadería La Espiga", "Panaderías", bakery.url],
-  ["Ferretería El Constructor", "Ferreterías", hardware.url],
+  ["Panadería El Buen Pan", "Panaderías", "/images/bakery.jpg"],
+  ["Colmado Don Pepe", "Tiendas de barrio", "/images/grocery.jpg"],
+  ["Comedor Doña Rosa", "Restaurantes", "/images/restaurant.jpg"],
+  ["Ferretería La Esquina", "Ferreterías", "/images/hardware.jpg"],
+  ["Colmado La Esperanza", "Tiendas de barrio", "/images/grocery.jpg"],
+  ["Tienda Los Vecinos", "Tiendas de barrio", "/images/grocery.jpg"],
+  ["Restaurante El Patio", "Restaurantes", "/images/restaurant.jpg"],
+  ["Comedor Sabor de Casa", "Restaurantes", "/images/restaurant.jpg"],
+  ["Panadería La Espiga", "Panaderías", "/images/bakery.jpg"],
+  ["Ferretería El Constructor", "Ferreterías", "/images/hardware.jpg"],
 ];
+
 const streets = ["La Foch", "José de Antepara", "Reinhard", "Nueva York"];
 const barrios = ["La Mariscal", "Bellavista", "La Floresta", "Itchimía"];
 export const demoBusinesses: Business[] = names.map(([name, category, photo], i) => ({

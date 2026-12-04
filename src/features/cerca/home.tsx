@@ -11,7 +11,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import hero from "@/assets/restaurant.jpg.asset.json";
+const hero = "/images/restaurant.jpg";
 import { BusinessCard, CategoryGrid } from "./components";
 import { useCerca } from "./store";
 export function Home() {
@@ -23,7 +23,7 @@ export function Home() {
       <section className="hero">
         <img
           className="hero-photo"
-          src={hero.url}
+          src={hero}
           alt="Un restaurante local acogedor con mesas y vegetación"
         />
         <div className="hero-shade" />
