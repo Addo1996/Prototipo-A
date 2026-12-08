@@ -1,4 +1,3 @@
-
 export const MAX_PHOTOS = 5;
 export const categories = [
   "Tiendas de barrio",

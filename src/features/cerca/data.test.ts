@@ -53,15 +53,13 @@ describe("Cerca de Ti prototype rules", () => {
   it("starts the reference location in Quito, Pichincha", () => {
     expect(cityLabel).toBe("Quito, Pichincha");
     expect(defaultLocation).toEqual({ lat: -0.1807, lng: -78.4678 });
-    expect(demoBusinesses.every((b) => b.lat < 0 && b.lat > -0.35 && b.lng < -78.3 && b.lng > -78.7)).toBe(
-      true,
-    );
+    expect(
+      demoBusinesses.every((b) => b.lat < 0 && b.lat > -0.35 && b.lng < -78.3 && b.lng > -78.7),
+    ).toBe(true);
     expect(demoBusinesses[0]?.address.endsWith("Quito")).toBe(true);
   });
   it("calculates proximity from the given visitor location", () => {
-    expect(
-      distanceKm({ lat: -0.1807, lng: -78.4678 }, { lat: -0.1807, lng: -78.4678 }),
-    ).toBe(0);
+    expect(distanceKm({ lat: -0.1807, lng: -78.4678 }, { lat: -0.1807, lng: -78.4678 })).toBe(0);
     expect(
       distanceKm({ lat: -0.1807, lng: -78.4678 }, { lat: -0.0807, lng: -78.4678 }),
     ).toBeCloseTo(11.119, 2);
