@@ -10,7 +10,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { directionsUrl } from "./data";
+import { directionsUrl, isBusinessOpen } from "./data";
 import { DemoMap } from "./components";
 import { useCerca } from "./store";
 export function BusinessDetail({ id }: { id: string }) {
@@ -18,6 +18,15 @@ export function BusinessDetail({ id }: { id: string }) {
   const b = businesses.find((b) => b.id === id);
   const [photo, setPhoto] = useState(0);
   const [zoom, setZoom] = useState(false);
+  const [horaActual, setHoraActual] = useState(new Date());
+
+  useEffect(() => {
+    const intervalo = window.setInterval(() => {
+      setHoraActual(new Date());
+    }, 60000);
+
+    return () => window.clearInterval(intervalo);
+  }, []);
   useEffect(() => {
     if (!zoom) return;
     const close = (e: KeyboardEvent) => {
@@ -26,6 +35,7 @@ export function BusinessDetail({ id }: { id: string }) {
     document.addEventListener("keydown", close);
     return () => document.removeEventListener("keydown", close);
   }, [zoom]);
+  const abierto = b ? isBusinessOpen(b, horaActual) : false;
   if (!b)
     return (
       <main className="container-wide py-20">
@@ -88,6 +98,27 @@ export function BusinessDetail({ id }: { id: string }) {
             Negocio independiente · Quito, Pichincha
           </div>
           <p className="text-muted-foreground leading-7 text-sm my-6">{b.description}</p>
+          <div
+            className={`flex flex-col gap-2 p-4 rounded-lg mb-6 ${abierto ? "bg-green-50" : "bg-red-50"
+              }`}
+          >
+            <div className="flex items-center gap-2">
+              <span
+                className={`w-3 h-3 rounded-full ${abierto ? "bg-green-600" : "bg-red-600"
+                  }`}
+              />
+              <span
+                className={`font-bold text-sm ${abierto ? "text-green-700" : "text-red-700"
+                  }`}
+              >
+                {abierto ? "Abierto ahora" : "Cerrado ahora"}
+              </span>
+            </div>
+
+            <p className="text-sm text-muted-foreground">
+              Horario de atención: {b.openingTime} - {b.closingTime}
+            </p>
+          </div>
           <div className="border-t border-border pt-5 space-y-5">
             <div className="flex gap-3">
               <MapPin size={20} className="text-primary shrink-0" />

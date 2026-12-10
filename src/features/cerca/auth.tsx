@@ -26,12 +26,13 @@ export function DemoAccess({
     const email = String(data.get("email"));
     try {
       signIn({
+        id: `${kind}-${email.trim().toLowerCase()}`,
         name: signup
           ? String(data.get("name"))
           : kind === "owner"
             ? "Propietario de ejemplo"
             : "Visitante de ejemplo",
-        email,
+        email: email.trim().toLowerCase(),
         phone: String(data.get("phone") ?? ""),
         kind,
       });

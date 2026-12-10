@@ -19,7 +19,14 @@ import {
   LogOut,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { categories, defaultLocation, directionsUrl, distanceKm, type Business } from "./data";
+import {
+  categories,
+  defaultLocation,
+  directionsUrl,
+  distanceKm,
+  isBusinessOpen,
+  type Business,
+} from "./data";
 import { useCerca } from "./store";
 export const categoryIcons = [
   Store,
@@ -197,15 +204,29 @@ export function CategoryGrid() {
 export function BusinessCard({ business: b }: { business: Business }) {
   const { location } = useCerca();
   const distance = distanceKm(location ?? defaultLocation, b);
+  const abierto = isBusinessOpen(b);
   return (
     <article className="business-card">
       <Link to="/negocio/$id" params={{ id: b.id }} className="block">
         <div className="business-photo">
           <img src={b.photos[0]} alt={b.name} loading="lazy" />
-          <span className="open-badge">
-            <span className="open-dot" />
-            Negocio local
-          </span>
+
+            <span
+              className="open-badge"
+              style={{
+                backgroundColor: abierto ? "#dcfce7" : "#fee2e2",
+                color: abierto ? "#166534" : "#991b1b",
+              }}
+            >
+              <span
+                className="open-dot"
+                style={{
+                  backgroundColor: abierto ? "#16a34a" : "#dc2626",
+                }}
+              />
+              {abierto ? "Abierto" : "Cerrado"}
+            </span>
+
         </div>
         <div className="business-body">
           <span className="text-primary text-[11px] font-semibold">{b.category}</span>

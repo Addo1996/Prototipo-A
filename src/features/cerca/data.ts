@@ -20,9 +20,13 @@ export interface Business {
   address: string;
   phone: string;
   photos: string[];
+  openingTime: string;
+  closingTime: string;
   lat: number;
   lng: number;
   owner?: boolean;
+  ownerId?: string;
+  manualStatus?: "automatico" | "abierto" | "cerrado";
 }
 
 const names: [string, Category, string][] = [
@@ -55,6 +59,8 @@ export const demoBusinesses: Business[] = names.map(([name, category, photo], i)
   address: `Calle ${streets[i % 4] ?? "La Foch"} #${12 + i * 3}, ${barrios[i % 4] ?? "La Mariscal"}, Quito`,
   phone: `+593 2 255 ${String(1000 + i)}`,
   photos: [photo],
+  openingTime: "08:00",
+  closingTime: "20:00",
   lat: -0.183 + (i % 4) * 0.004,
   lng: -78.47 + Math.floor(i / 4) * 0.005,
 }));
@@ -80,6 +86,33 @@ export function distanceKm(a: { lat: number; lng: number }, b: { lat: number; ln
   const h =
     Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLng / 2) ** 2;
   return 6371 * 2 * Math.atan2(Math.sqrt(h), Math.sqrt(1 - h));
+}
+export function isBusinessOpen(
+  business: Business,
+  date: Date = new Date(),
+) {
+  // Priorizar el estado configurado manualmente.
+  if (business.manualStatus === "abierto") return true;
+  if (business.manualStatus === "cerrado") return false;
+  const [openingHour = 0, openingMinute = 0] = business.openingTime
+    .split(":")
+    .map(Number);
+
+  const [closingHour = 0, closingMinute = 0] = business.closingTime
+    .split(":")
+    .map(Number);
+
+  const opening = openingHour * 60 + openingMinute;
+  const closing = closingHour * 60 + closingMinute;
+  const current = date.getHours() * 60 + date.getMinutes();
+
+  if (opening === closing) return false;
+
+  if (opening < closing) {
+    return current >= opening && current < closing;
+  }
+
+  return current >= opening || current < closing;
 }
 export function photoLimitError(existing: number, added: number) {
   return existing + added > MAX_PHOTOS

@@ -12,6 +12,7 @@ import {
   CheckCircle2,
   ImagePlus,
   LocateFixed,
+  Trash2,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -46,12 +47,44 @@ function OwnerGate() {
   );
 }
 export function OwnerPanel() {
-  const { businesses, user, ready } = useCerca();
+  const {
+    businesses,
+    user,
+    ready,
+    deleteBusiness,
+    setBusinessStatus,
+  } = useCerca();
+  const [mensaje, setMensaje] = useState("");
+
+  function eliminarNegocio(id: string) {
+    const confirmar = window.confirm(
+      "¿Está seguro de que desea eliminar este negocio?",
+    );
+
+    if (!confirmar) return;
+
+    deleteBusiness(id);
+    setMensaje("Negocio eliminado");
+
+    window.setTimeout(() => {
+      setMensaje("");
+    }, 3000);
+  }
   if (!ready) return <main className="container-wide py-16">Cargando tu panel…</main>;
   if (!user || user.kind !== "owner") return <OwnerGate />;
-  const owned = businesses.filter((b) => b.owner);
+  const owned = businesses.filter(
+    (b) => b.owner && b.ownerId === user.id,
+  );
   return (
     <main className="container-wide py-12 min-h-[650px]">
+      {mensaje && (
+        <div
+          role="status"
+          className="mb-6 rounded-lg bg-green-100 text-green-800 px-4 py-3 font-semibold text-sm"
+        >
+          {mensaje}
+        </div>
+      )}
       <div className="flex flex-wrap justify-between gap-5 mb-8">
         <div>
           <span className="text-xs text-primary font-semibold uppercase tracking-widest">
@@ -100,6 +133,40 @@ export function OwnerPanel() {
                   <CheckCircle2 size={13} />
                   Publicado · Solo en este navegador
                 </p>
+                <div className="mt-4">
+                  <p className="text-sm font-semibold mb-2">
+                    Estado del negocio
+                  </p>
+
+                  <div className="flex flex-wrap gap-2">
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant={(b.manualStatus ?? "automatico") === "automatico" ? "default" : "outline"}
+                      onClick={() => setBusinessStatus(b.id, "automatico")}
+                    >
+                      Automático
+                    </Button>
+
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant={b.manualStatus === "abierto" ? "default" : "outline"}
+                      onClick={() => setBusinessStatus(b.id, "abierto")}
+                    >
+                      Abierto
+                    </Button>
+
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant={b.manualStatus === "cerrado" ? "default" : "outline"}
+                      onClick={() => setBusinessStatus(b.id, "cerrado")}
+                    >
+                      Cerrado
+                    </Button>
+                  </div>
+                </div>
               </div>
               <div className="flex sm:flex-col gap-3">
                 <Button asChild variant="outline">
@@ -108,11 +175,21 @@ export function OwnerPanel() {
                     Ver negocio
                   </Link>
                 </Button>
+
                 <Button asChild>
                   <Link to="/editar-negocio/$id" params={{ id: b.id }}>
                     <Pencil />
                     Editar datos y fotos
                   </Link>
+                </Button>
+
+                <Button
+                  type="button"
+                  variant="destructive"
+                  onClick={() => eliminarNegocio(b.id)}
+                >
+                  <Trash2 />
+                  Eliminar negocio
                 </Button>
               </div>
             </article>
@@ -172,7 +249,10 @@ async function readImage(file: File): Promise<string> {
 export function BusinessForm({ editId }: { editId?: string }) {
   const { businesses, user, ready, saveBusiness } = useCerca();
   const navigate = useNavigate();
-  const existing = businesses.find((b) => b.id === editId && b.owner);
+  const existing = businesses.find(
+    (b) => b.id === editId && b.owner && b.ownerId === user?.id,
+  );
+  const propietarioId = user?.id;
   const [photos, setPhotos] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -225,15 +305,19 @@ export function BusinessForm({ editId }: { editId?: string }) {
     }
     const b: Business = {
       id: existing?.id ?? `negocio-${crypto.randomUUID()}`,
+      ownerId: propietarioId ?? "",
       name: String(d.get("name")).trim(),
       description: String(d.get("description")).trim(),
       address: String(d.get("address")).trim(),
       phone: String(d.get("phone")).trim(),
+      openingTime: String(d.get("openingTime")),
+      closingTime: String(d.get("closingTime")),
       category: category as Category,
       photos,
       lat,
       lng,
       owner: true,
+      manualStatus: existing?.manualStatus ?? "automatico",
     };
     try {
       saveBusiness(b);
@@ -345,6 +429,25 @@ export function BusinessForm({ editId }: { editId?: string }) {
                   defaultValue={existing?.phone}
                   required
                   placeholder="0987 654 321"
+                />
+              </label>
+              <label className="field">
+                Hora de apertura
+                <input
+                  name="openingTime"
+                  type="time"
+                  defaultValue={existing?.openingTime ?? "08:00"}
+                  required
+                />
+              </label>
+
+              <label className="field">
+                Hora de cierre
+                <input
+                  name="closingTime"
+                  type="time"
+                  defaultValue={existing?.closingTime ?? "20:00"}
+                  required
                 />
               </label>
             </div>
